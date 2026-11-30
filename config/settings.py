@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt.token_blacklist',
     'drf_spectacular',
      "accounts.apps.AccountsConfig",
+    'masterdata.apps.MasterdataConfig',
 ]
 
 MIDDLEWARE = [
