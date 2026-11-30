@@ -13,6 +13,12 @@ class User(AbstractUser):
         STUDENT = "STUDENT", "Student"
         FACULTY = "FACULTY", "Faculty"
         STAFF = "STAFF", "Staff"
+        TECHNICIAN = "TECHNICIAN", "Technician"
+        DEPARTMENT_COORDINATOR = (
+            "DEPARTMENT_COORDINATOR",
+            "Department Coordinator"
+        )
+        CAMPUS_ADMIN = "CAMPUS_ADMIN", "Campus Administrator"
 
     id = models.UUIDField(
         primary_key=True,
@@ -33,7 +39,7 @@ class User(AbstractUser):
     )
 
     user_type = models.CharField(
-        max_length=20,
+        max_length=40,
         choices=UserType.choices,
         default=UserType.STUDENT
     )

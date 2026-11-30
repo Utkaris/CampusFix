@@ -8,6 +8,7 @@ from .models import User
 
 
 # 1. REGISTRATION
+
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(
         write_only=True,
@@ -21,7 +22,6 @@ class RegisterSerializer(serializers.ModelSerializer):
             "id",
             "full_name",
             "phone",
-            "user_type",
             "employee_student_id",
             "password",
         ]
@@ -30,22 +30,12 @@ class RegisterSerializer(serializers.ModelSerializer):
     def validate_employee_student_id(self, value):
         return value.strip().upper()
 
-    def validate(self, attrs):
-        user_type = attrs.get("user_type")
-        student_id = attrs.get("employee_student_id")
-
-        if user_type == User.UserType.STUDENT and not student_id:
-            raise serializers.ValidationError({
-                "employee_student_id": "Student ID is required."
-            })
-
-        return attrs
-
     def create(self, validated_data):
         password = validated_data.pop("password")
 
         return User.objects.create_user(
             password=password,
+            user_type=User.UserType.STUDENT,
             is_active=True,
             **validated_data
         )
@@ -128,5 +118,6 @@ class ChangePasswordSerializer(serializers.Serializer):
             raise serializers.ValidationError({
                 "new_password": "New password must differ from the old password."
             })
+        validate_password(attrs["new_password"], user=user)
 
         return attrs
