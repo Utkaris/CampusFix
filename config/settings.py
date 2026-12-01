@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'drf_spectacular',
      "accounts.apps.AccountsConfig",
     'masterdata.apps.MasterdataConfig',
+    'tickets',
 ]
 
 MIDDLEWARE = [
