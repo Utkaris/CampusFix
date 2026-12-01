@@ -25,6 +25,9 @@ from rest_framework.permissions import IsAuthenticated
 
 from .pagination import TicketPagination
 
+from .duplicate_serializers import DuplicateCheckSerializer
+from .duplicate_detection import check_duplicate_tickets
+from rest_framework.views import APIView
 
 class TicketCreateView(generics.CreateAPIView):
     serializer_class = TicketCreateSerializer
@@ -197,4 +200,21 @@ class TicketQueueListView(generics.ListAPIView):
             )
 
         return queryset.order_by("-created_at")
+
+
+class DuplicateTicketCheckView(APIView):
+    permission_classes = [IsAuthenticated, CanCreateTicket]
+
+    def post(self, request):
+        serializer = DuplicateCheckSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        result = check_duplicate_tickets(
+            title=serializer.validated_data["title"],
+            category=serializer.validated_data["category"],
+            location=serializer.validated_data["location"],
+        )
+
+        return Response(result, status=status.HTTP_200_OK)
+
 
