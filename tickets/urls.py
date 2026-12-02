@@ -9,6 +9,8 @@ from .views import (
     TicketStatusUpdateView,
     TicketQueueListView,
     DuplicateTicketCheckView,
+    TicketAttachmentUploadView,
+    TicketAttachmentDownloadView,
 
 )
 
@@ -19,6 +21,7 @@ urlpatterns = [
     path("<uuid:id>/assign/",TicketAssignmentView.as_view(),name="ticket-assign",),
     path("<uuid:id>/status/",TicketStatusUpdateView.as_view(),name="ticket-status-update",),
     path("queue/", TicketQueueListView.as_view(), name="ticket-queue"),
-    path("check-duplicates/",DuplicateTicketCheckView.as_view(),name="ticket-check-duplicates",
-),
+    path("check-duplicates/",DuplicateTicketCheckView.as_view(),name="ticket-check-duplicates",),
+    path("<uuid:id>/attachments/",TicketAttachmentUploadView.as_view(),name="ticket-attachment-upload",),
+    path("attachments/<uuid:attachment_id>/download/",TicketAttachmentDownloadView.as_view(),name="ticket-attachment-download",),
 ]

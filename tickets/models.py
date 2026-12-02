@@ -179,3 +179,44 @@ class TicketSequence(models.Model):
 
     def __str__(self):
         return f"{self.year}: {self.last_number}"
+
+class TicketAttachment(models.Model):
+    class Visibility(models.TextChoices):
+        PUBLIC = "PUBLIC", "Reporter Visible"
+        INTERNAL = "INTERNAL", "Internal Staff Only"
+
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False,
+    )
+
+    ticket = models.ForeignKey(
+        Ticket,
+        on_delete=models.PROTECT,
+        related_name="attachments",
+    )
+
+    uploaded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="ticket_attachments",
+    )
+
+    storage_key = models.CharField(max_length=500, unique=True)
+    file_type = models.CharField(max_length=100)
+    file_size = models.PositiveIntegerField()
+
+    visibility = models.CharField(
+        max_length=10,
+        choices=Visibility.choices,
+        default=Visibility.PUBLIC,
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.ticket.ticket_code} - {self.file_type}"
